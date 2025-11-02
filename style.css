@@ -1,0 +1,137 @@
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#000;color:#fff;overflow:hidden}
+
+/* INTRO */
+#intro{
+  position:fixed;inset:0;
+  display:flex;justify-content:center;align-items:center;
+  background:#000;z-index:100;
+  transition:opacity 2s ease
+}
+#intro video{width:100%;height:100%;object-fit:cover}
+
+/* BACKGROUND */
+#bg{
+  position:fixed;inset:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  z-index:-3
+}
+#overlay{
+  position:fixed;inset:0;
+  background:rgba(200,200,200,0.1);
+  z-index:-2
+}
+
+/* PROFILE SECTION */
+.profile-section{
+  position:relative;
+  width:300px;
+  margin:80px auto 0;
+  text-align:center
+}
+.profile-bg{
+  position:absolute;
+  top:0;left:0;
+  width:100%;height:180px;
+  background:transparent;              /* hilangin warna abu */
+  border:none;                         /* tanpa garis biru */
+  border-radius:20px;
+  backdrop-filter:blur(25px);          /* blur bening halus */
+  -webkit-backdrop-filter:blur(25px);
+  box-shadow:0 0 25px rgba(0,0,0,0.4); /* sedikit bayangan biar berlapis */
+  z-index:-1;
+  animation:blurFade 1.2s ease forwards /* animasi muncul */
+}
+@keyframes blurFade{
+  from{opacity:0;backdrop-filter:blur(0px)}
+  to{opacity:1;backdrop-filter:blur(25px)}
+}
+.profile-circle{
+  width:120px;height:120px;
+  border-radius:50%;overflow:hidden;
+  margin:-60px auto 8px;
+  box-shadow:0 0 20px #000;
+  border:3px solid #fff
+}
+.profile-circle video{width:100%;height:100%;object-fit:cover}
+.name-box{
+  background:#5b4033;color:#fff;
+  border-radius:20px;
+  width:70%;margin:8px auto;
+  padding:6px 0;
+  font-weight:700;font-size:16px;
+  box-shadow:0 0 10px rgba(255,255,255,.3)
+}
+.desc-box{
+  color:#ff3b3b;
+  font-size:13px;
+  margin:4px auto 10px;
+  width:85%;line-height:1.4
+}
+
+/* ICONS */
+.icons{
+  display:flex;justify-content:center;gap:18px;
+  margin:8px 0 20px;
+  opacity:0;transform:translateY(20px);
+  transition:all 1s ease
+}
+.icon-item{
+  width:36px;height:36px;
+  border-radius:50%;
+  display:flex;justify-content:center;align-items:center;
+  background:linear-gradient(145deg,#8b4ebf,#7a35a8);
+  box-shadow:inset 2px 2px 5px rgba(255,255,255,.3),0 0 6px #000;
+  transition:transform .3s
+}
+.icon-item svg{width:18px;height:18px}
+.icon-item:hover{transform:scale(1.15)}
+
+/* BUTTONS */
+.buttons{
+  display:flex;flex-direction:column;align-items:center;
+  gap:10px;
+  opacity:0;transform:translateY(20px);
+  transition:all 1s ease
+}
+.btn{
+  display:flex;align-items:center;justify-content:center;
+  padding:10px 20px;
+  border-radius:35px;text-decoration:none;
+  color:#fff;font-weight:700;font-size:14px;
+  width:210px;
+  transition:all .3s ease;
+  box-shadow:inset 2px 2px 5px rgba(0,0,0,.4),0 0 6px rgba(255,255,255,.15)
+}
+.btn svg{
+  width:20px;height:20px;
+  margin-right:8px;
+  vertical-align:middle;
+  transform:translateY(-1px)
+}
+.btn:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 10px rgba(255,255,255,.4)
+}
+.tiktok{background:#000}
+.youtube{background:#ff0000}
+.donasi{background:#0aa2e0}
+.channel{background:#1abc9c}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  color:#ff0000;
+  font-weight:700;
+  font-size:11px;
+  margin-top:25px;
+  opacity:.8
+}
+
+/* ANIMASI */
+#main{
+  opacity:0;
+  transform:translateY(40px);
+  transition:all 1.2s ease
+}
